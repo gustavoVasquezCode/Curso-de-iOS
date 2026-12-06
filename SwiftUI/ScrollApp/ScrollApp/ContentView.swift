@@ -9,13 +9,15 @@ import SwiftUI
 
 struct ContentView: View {
     var body: some View {
-        VStack {
-            Image(systemName: "globe")
-                .imageScale(.large)
-                .foregroundStyle(.tint)
-            Text("Hello, world!")
+        ScrollView {
+            VStack(spacing: 20) {
+                ForEach(1...30, id: \.self) {index in
+                    let esPar = (index % 2 == 0)
+                    Text("Elemento \(index)")
+                }
+            }
+            .padding()
         }
-        .padding()
     }
 }
 
